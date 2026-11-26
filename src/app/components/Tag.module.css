@@ -1,0 +1,21 @@
+.tag {
+    display: inline-block;
+    padding: 3px 5px;
+    border-radius: 3px;
+    
+    color: #151515;
+    font-family: ui-monospace, "IBM Plex Mono", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.purple { background: #c184e8; }
+.yellow { background: #e9dc5b; }
+.gray   { background: #aaa; }
+.cyan   { background: #68e4df; }
+.orange { background: #e5b28d; }
+.blue   { background: #71bde5; }
+.green  { background: #90f198; }
+.pink  { background: #db74e8; }
+.light-blue  { background: #8da0fa; }

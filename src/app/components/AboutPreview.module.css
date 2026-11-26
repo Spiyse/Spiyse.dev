@@ -1,0 +1,41 @@
+.about {
+    text-align: left;
+}
+
+.about h2 {
+    margin: 0 0 1.4rem;
+    font-family: var(--font-fraunces), serif;
+    font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+    font-style: italic;
+    font-weight: 500;
+    color: #ececec;
+}
+
+.about p {
+    margin: 0 0 1rem;
+    max-width: 52ch;
+    color: #b5bcbb;
+    line-height: 1.65;
+}
+
+.more {
+    display: inline-block;
+    margin-top: 0.6rem;
+    padding-bottom: 1px;
+    color: #54f8c1;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.more:hover {
+    border-color: #fff;
+    color: #fff;
+}
+
+.arrow{
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+.more:hover .arrow{
+    transform: translateX(0.25rem);
+}

@@ -6,35 +6,24 @@
 
 .section {
     box-sizing: border-box;
-    min-height: 90svh;
     padding: 2rem 8rem;
     text-align: center;
 }
 
 
-/* Color clases mainly ment for the tags, for blogs and projects */
-.purple { background: #c184e8; }
-.yellow { background: #e9dc5b; }
-.gray { background: #aaa; }
-.cyan { background: #68e4df; }
-.orange { background: #e5b28d; }
-.blue { background: #71bde5; }
-/*  */
-
-
-/* TOP SECTION */
+/* ---- TOP SECTION ---- */
 
 .top {
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
+    min-height: 90svh;
     isolation: isolate;
     overflow: hidden;
     background: transparent;
     color: #fff;
 }
-
 
 .top::before {
     /* This took a while and I didn't like doing it.. */
@@ -87,56 +76,72 @@
     animation: slideDown 0.6s ease-out 0.9s forwards;
 }
 
-/* Adds a  ·  in between words */
 .tagline span:not(:last-child)::after {
     content: "·";
     margin-left: 0.6rem;
     color: #8de5e5;
 }
 
-/*  */
 
-/* MIDDLE SECTION */
+/* ---- MIDDLE SECTION ---- */
+
 .middle {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 90px 48px;
-    min-height: 150svh;
+    gap: 72px 96px;
+    padding: 6rem max(2rem, calc((100% - 1180px) / 2)) 4rem;
     background: linear-gradient(
         to bottom,
         rgba(17, 22, 22, 0.85) 0%,
-        #111616 19%
+        #111616 12rem
     );
-    color: #c8ff00;
+    color: rgb(229, 150, 255);
+    text-align: left;
+    
 }
-/* Latest blogs */
+
+
+/*  Latest blogs */
 
 .latest-blogs {
-    width: 70%;
-    max-width: 1000px;
+    width: 100%;
+    max-width: 800px;
 }
 
 .latest-blogs h2 {
-    margin: 0 0 2rem;
-    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    margin: 0 0 1.4rem;
+    font-family: var(--font-fraunces), serif;
+    font-size: clamp(1.6rem, 2.6vw, 2.1rem);
     font-style: italic;
+    font-weight: 500;
 }
 
 .latest-blogs ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
 .latest-blogs li {
-    /* border-bottom: 1px solid #26302f; */
+    display: flex;
     border-bottom: 1px dashed #26302f;
 }
 
+.latest-blogs li:nth-child(odd) {
+    border-right: 1px dashed #26302f;
+}
+.latest-blogs li:nth-child(-n + 2) {
+    border-top: 1px dashed #26302f;
+}
+
 .latest-blogs li a {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     gap: 1rem;
     padding: 0.85rem 0.75rem;
     color: #f5f5f5;
@@ -146,6 +151,12 @@
 
 .latest-blogs li a:hover {
     background: rgba(255, 255, 255, 0.04);
+}
+
+.latest-blogs time {
+    color: #999;
+    font-weight: bold;
+    white-space: nowrap;
 }
 
 .note-info {
@@ -163,43 +174,86 @@
     gap: 0.4rem;
 }
 
-.latest-blogs time {
-    color: #999;
-    font-weight: bold;
-    white-space: nowrap;
-}
-
-.tag {
-    padding: 0.15rem 0.35rem;
-    border-radius: 3px;
-    color: #111;
-    font-size: 0.75rem;
-    line-height: 1;
-}
-
 .more {
     display: block;
     width: fit-content;
     margin: 1.75rem auto 0;
-    color: #00d99b;
+    padding-bottom: 1px;
+    color: #54f8c1;
     font-weight: bold;
+    text-decoration: none;
 }
-/*  */
 
-/* BOTTOM SECTION */
+.more:hover {
+    border-color: #fff;
+    color: #fff;
+}
+
+.arrow{
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+.more:hover .arrow{
+    transform: translateX(0.25rem);
+}
+
+
+
+/* ---- PROJECTS SECTION ---- */
+
+.projects {
+    padding: 2rem max(2rem, calc((100% - 1180px) / 2)) 6rem;
+    background: #111616;
+    border-bottom: 1px dashed #26302f;
+}
+
+
+/* ---- BOTTOM SECTION ---- */
+
+.wip {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    width: 200%;
+    padding: 2px 0;
+    transform: translate(-50%, -50%) rotate(-22deg);
+    border-top: 5px dashed #caf93e;
+    border-bottom: 5px dashed #caf93e;
+    color: #f99f3e;
+    background-color: #26302f97;
+    font-family: ui-monospace, "IBM Plex Mono", monospace;
+    font-size: 32px; 
+    font-weight: 1000;
+    letter-spacing: 1.5em;
+    text-align: center;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    pointer-events: none;
+}
+
+.grayedout {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-color: #ef59594d;
+    pointer-events: none;
+}
+
 .bottom {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-auto-rows: 180px;
     gap: 12px;
     background: #222;
     color: #fff;
+    border-bottom: 1px dashed #26302f;
 }
-/*  */
 
 
-
-/* Animations */
+/* ---- Animations ---- */
 
 @keyframes slideDown {
     from {
@@ -228,7 +282,8 @@
     }
 }
 
-/* Responsive layout */
+
+/* ---- Responsive layout ---- */
 
 @media (max-width: 700px) {
     .section {
@@ -244,8 +299,21 @@
         grid-template-columns: 1fr;
     }
 
-    .latest-blogs li a {
+    .latest-blogs ul {
         grid-template-columns: 1fr;
+        border-top: 1px dashed #26302f;
+    }
+
+    .latest-blogs li:nth-child(odd) {
+        border-right: 0;
+    }
+
+    .latest-blogs li a {
         gap: 0.5rem;
+    }
+    .middle,
+    .projects {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
     }
 }
